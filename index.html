@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новости Ангрена</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+
+<body>
+
+  <!-- ══ PAGE LOADER (вариант: loader--v1 / --v2 / --v3) ══ -->
+  <div id="pageLoader" class="page-loader loader--v3" role="status" aria-label="Загрузка страницы">
+
+    <!-- V1: Минималистичный круговой -->
+    <div class="ldr-v1">
+      <svg class="ldr-ring" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle class="ldr-ring-track" cx="28" cy="28" r="22" stroke-width="3"/>
+        <circle class="ldr-ring-arc"   cx="28" cy="28" r="22" stroke-width="3"/>
+      </svg>
+      <span class="ldr-v1-label">Загрузка…</span>
+    </div>
+
+    <!-- V2: Скелетон новостной ленты -->
+    <div class="ldr-v2">
+      <div class="ldr-v2-inner">
+        <div class="ldr-skel-hero"></div>
+        <div class="ldr-skel-grid">
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- V3: Премиальный с логотипом -->
+    <div class="ldr-v3">
+      <div class="ldr-v3-card">
+        <div class="ldr-v3-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 7v9c0 6.6 5.1 12.8 12 14 6.9-1.2 12-7.4 12-14V7L16 2z" fill="#e63946" />
+          <path d="M16 2L4 7v9c0 6.6 5.1 12.8 12 14" fill="#c1121f" />
+          <path d="M11 22l5-12 5 12M13.5 17h5" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+          <span>Новости Ангрена</span>
+        </div>
+        <div class="ldr-v3-track"><div class="ldr-v3-fill" id="loaderBar"></div></div>
+        <p class="ldr-v3-status" id="loaderStatus">Загрузка новостей…</p>
+      </div>
+    </div>
+
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="Главная">
+        <!-- <svg class="logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z" />
+          <path d="M16 2v4H8V2" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg> -->
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 7v9c0 6.6 5.1 12.8 12 14 6.9-1.2 12-7.4 12-14V7L16 2z" fill="#e63946" />
+          <path d="M16 2L4 7v9c0 6.6 5.1 12.8 12 14" fill="#c1121f" />
+          <path d="M11 22l5-12 5 12M13.5 17h5" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span class="logo-text">Новости Ангрена</span>
+      </a>
+
+      <nav class="header-nav" id="headerNav" aria-label="Категории"></nav>
+
+      <div class="header-tools">
+        <button class="tool-btn" id="btnSearch" aria-label="Поиск" title="Поиск">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+        <div class="tools-divider"></div>
+        <button class="ctrl-btn" id="btnFontDown" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
+        <button class="ctrl-btn" id="btnFontUp" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
+        <button class="ctrl-btn icon-btn" id="btnEye" title="Режим чтения" aria-label="Режим чтения"
+          aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <button class="ctrl-btn icon-btn" id="btnTheme" title="Сменить тему" aria-label="Сменить тему"
+          aria-pressed="false">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <div class="search-panel__inner">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Поиск по всем новостям…" autocomplete="off"
+          spellcheck="false" aria-label="Поиск" />
+        <button class="search-clear" id="searchClear" aria-label="Очистить">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <button class="search-close" id="searchClose">Закрыть</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero: first / featured news -->
+  <div id="heroSection" class="hero-section"></div>
+
+  <!-- Category filter bar -->
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-bar__inner">
+      <span id="exchangeRates" class="exchange-rates">
+        <span class="rate-item">
+          <span class="rate-currency">USD</span>
+          <span class="rate-value" id="rateUSD">—</span>
+        </span>
+        <span class="rate-divider">·</span>
+        <span class="rate-item">
+          <span class="rate-currency">EUR</span>
+          <span class="rate-value" id="rateEUR">—</span>
+        </span>
+        <span class="rate-divider">·</span>
+        <span class="rate-item">
+          <span class="rate-currency">RUB</span>
+          <span class="rate-value" id="rateRUB">—</span>
+        </span>
+      </span>
+      <div id="catFilters" class="cat-filters" role="list"></div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <main class="feed-col">
+      <div id="skeleton" class="news-grid" aria-hidden="true">
+        <div class="news-card news-card--skel">
+          <div class="skel skel--card-img"></div>
+          <div class="skel-pad">
+            <div class="skel skel--cat-lbl"></div>
+            <div class="skel skel--title-l"></div>
+            <div class="skel skel--title-l skel--short"></div>
+            <div class="skel skel--date-l"></div>
+          </div>
+        </div>
+        <div class="news-card news-card--skel">
+          <div class="skel skel--card-img"></div>
+          <div class="skel-pad">
+            <div class="skel skel--cat-lbl"></div>
+            <div class="skel skel--title-l"></div>
+            <div class="skel skel--title-l skel--short"></div>
+            <div class="skel skel--date-l"></div>
+          </div>
+        </div>
+        <div class="news-card news-card--skel">
+          <div class="skel skel--card-img"></div>
+          <div class="skel-pad">
+            <div class="skel skel--cat-lbl"></div>
+            <div class="skel skel--title-l"></div>
+            <div class="skel skel--title-l skel--short"></div>
+            <div class="skel skel--date-l"></div>
+          </div>
+        </div>
+        <div class="news-card news-card--skel">
+          <div class="skel skel--card-img"></div>
+          <div class="skel-pad">
+            <div class="skel skel--cat-lbl"></div>
+            <div class="skel skel--title-l"></div>
+            <div class="skel skel--title-l skel--short"></div>
+            <div class="skel skel--date-l"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="newsGrid" class="news-grid" role="list"></div>
+
+      <div id="emptyBox" class="state-box" style="display:none">
+        <div class="state-box__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </div>
+        <p class="state-box__title">Ничего не найдено</p>
+        <p class="state-box__msg">Попробуйте изменить запрос или выбрать другую категорию</p>
+      </div>
+
+      <!-- Pagination -->
+      <nav class="pagination" id="pagination" aria-label="Навигация по страницам" style="display:none">
+        <button class="pagin-btn" id="paginPrev" disabled aria-label="Предыдущая страница">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" /></svg>
+          Назад
+        </button>
+        <span class="pagin-info" id="paginInfo">Страница 1</span>
+        <button class="pagin-btn" id="paginNext" aria-label="Следующая страница">
+          Вперёд
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" /></svg>
+        </button>
+      </nav>
+    </main>
+
+    <aside class="sidebar-col">
+      <div class="sidebar-block">
+        <div class="sidebar-block__head"><span class="sidebar-block__label">Важное</span></div>
+        <div id="trendingList" class="trending-list"></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block__head"><span class="sidebar-block__label">Категории</span></div>
+        <div id="sidebarCats" class="sidebar-cats"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="errorBox" class="state-box state-box--full" style="display:none">
+    <div class="state-box__icon state-box__icon--error">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+    </div>
+    <p class="state-box__title">Ошибка загрузки</p>
+    <p class="state-box__msg" id="errorMsg">Не удалось загрузить новости</p>
+    <button class="btn-primary" id="btnRetry">Попробовать снова</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="site-logo" href="index.html" aria-label="Главная">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L4 7v9c0 6.6 5.1 12.8 12 14 6.9-1.2 12-7.4 12-14V7L16 2z" fill="#e63946" />
+          <path d="M16 2L4 7v9c0 6.6 5.1 12.8 12 14" fill="#c1121f" />
+          <path d="M11 22l5-12 5 12M13.5 17h5" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+          <span class="logo-text">Новости Ангрена</span>
+        </a>
+        <p class="footer-desc">Актуальные новости Ангрена и Ташкентской области. Политика, экономика, спорт и культура.
+        </p>
+      </div>
+      <div>
+        <p class="footer-col-title">Разделы</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html?category=sport">Спорт</a></li>
+          <li><a href="index.html?category=politika">Политика</a></li>
+          <li><a href="index.html?category=tekhnologii">Технологии</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Информация</p>
+        <ul class="footer-links">
+          <li><a href="#">О редакции</a></li>
+          <li><a href="#">Реклама</a></li>
+          <li><a href="#">Контакты</a></li>
+          <li><a href="#">Правила сайта</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Контакты</p>
+        <ul class="footer-links">
+          <li><a href="mailto:info@novostiangrena.uz">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M2 7l10 7 10-7" />
+              </svg>
+              info@novostiangrena.uz
+            </a></li>
+          <li><a href="tel:+998901234567">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16z" />
+              </svg>
+              +998 90 123 45 67</a>
+          </li>
+          <li>
+            <a href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+              Telegram</a>
+          </li>
+          <li><a href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+              </svg>
+              Instagram</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Новости Ангрена. Все права защищены.</span>
+      <span class="footer-made">Сделано с <span>♥</span> в Ангрене</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

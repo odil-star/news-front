@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Статья — Новости Ангрена</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body>
+
+  <!-- ══ PAGE LOADER (вариант: loader--v1 / --v2 / --v3) ══ -->
+  <div id="pageLoader" class="page-loader loader--v3" role="status" aria-label="Загрузка страницы">
+
+    <!-- V1: Минималистичный круговой -->
+    <div class="ldr-v1">
+      <svg class="ldr-ring" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle class="ldr-ring-track" cx="28" cy="28" r="22" stroke-width="3"/>
+        <circle class="ldr-ring-arc"   cx="28" cy="28" r="22" stroke-width="3"/>
+      </svg>
+      <span class="ldr-v1-label">Загрузка…</span>
+    </div>
+
+    <!-- V2: Скелетон новостной ленты -->
+    <div class="ldr-v2">
+      <div class="ldr-v2-inner">
+        <div class="ldr-skel-hero"></div>
+        <div class="ldr-skel-grid">
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+          <div class="ldr-skel-card"><div class="ldr-skel-img"></div><div class="ldr-skel-body"><div class="ldr-skel-ln ldr-skel-ln--cat"></div><div class="ldr-skel-ln ldr-skel-ln--title"></div><div class="ldr-skel-ln ldr-skel-ln--title ldr-skel-ln--s"></div><div class="ldr-skel-ln ldr-skel-ln--date"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- V3: Премиальный с логотипом -->
+    <div class="ldr-v3">
+      <div class="ldr-v3-card">
+        <div class="ldr-v3-logo">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z"/>
+            <path d="M16 2v4H8V2"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+          <span>Новости Ангрена</span>
+        </div>
+        <div class="ldr-v3-track"><div class="ldr-v3-fill" id="loaderBar"></div></div>
+        <p class="ldr-v3-status" id="loaderStatus">Загрузка статьи…</p>
+      </div>
+    </div>
+
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="На главную">
+        <svg class="logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z"/>
+          <path d="M16 2v4H8V2"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>
+        <span class="logo-text">Новости Ангрена</span>
+      </a>
+
+      <a class="header-back" href="index.html" aria-label="К новостям">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>К новостям</span>
+      </a>
+
+      <div class="header-tools">
+        <button class="ctrl-btn" id="btnFontDown" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
+        <button class="ctrl-btn" id="btnFontUp"   title="Увеличить шрифт"  aria-label="Увеличить шрифт">A+</button>
+        <button class="ctrl-btn icon-btn" id="btnEye" title="Режим чтения" aria-label="Режим чтения" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn icon-btn" id="btnTheme" title="Сменить тему" aria-label="Сменить тему" aria-pressed="false">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Skeleton -->
+    <div id="articleSkeleton" class="article-container">
+      <div class="art-skel-pre">
+        <div class="skel skel--breadcrumb"></div>
+        <div class="skel skel--hero-img"></div>
+      </div>
+      <div class="article-content-wrap">
+        <div class="art-skel-header">
+          <div class="skel skel--badge-lbl"></div>
+          <div class="skel skel--art-h"></div>
+          <div class="skel skel--art-h skel--short"></div>
+          <div class="skel skel--art-meta"></div>
+          <div class="skel skel--sep"></div>
+        </div>
+        <div class="art-skel-body">
+          <div class="skel skel--art-p"></div>
+          <div class="skel skel--art-p"></div>
+          <div class="skel skel--art-p skel--short"></div>
+          <div class="skel skel--art-p"></div>
+          <div class="skel skel--art-p"></div>
+          <div class="skel skel--art-p skel--short"></div>
+          <div class="skel skel--art-p"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div id="errorBox" class="state-box" style="display:none">
+      <div class="state-box__icon state-box__icon--error">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <p class="state-box__title">Ошибка</p>
+      <p class="state-box__msg" id="errorMsg">Не удалось загрузить статью</p>
+      <button class="btn-primary" id="btnRetry">Попробовать снова</button>
+      <a class="btn-back" href="index.html">← К новостям</a>
+    </div>
+
+    <!-- Article content rendered by JS -->
+    <div id="articleView" style="display:none"></div>
+
+    <!-- Related news rendered by JS -->
+    <section class="related-section" id="relatedSection" style="display:none">
+      <div class="related-inner">
+        <h2 class="related-title">Читайте также</h2>
+        <div class="related-grid" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="site-logo" href="index.html" aria-label="Главная">
+          <svg class="logo-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z"/>
+            <path d="M16 2v4H8V2"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+          <span class="logo-text">Новости Ангрена</span>
+        </a>
+        <p class="footer-desc">Актуальные новости Ангрена и Ташкентской области. Политика, экономика, спорт и культура.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Разделы</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html?category=sport">Спорт</a></li>
+          <li><a href="index.html?category=politika">Политика</a></li>
+          <li><a href="index.html?category=tekhnologii">Технологии</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Информация</p>
+        <ul class="footer-links">
+          <li><a href="#">О редакции</a></li>
+          <li><a href="#">Реклама</a></li>
+          <li><a href="#">Контакты</a></li>
+          <li><a href="#">Правила сайта</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Контакты</p>
+        <ul class="footer-links">
+          <li><a href="mailto:info@novostiangrena.uz">info@novostiangrena.uz</a></li>
+          <li><a href="tel:+998901234567">+998 90 123 45 67</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Новости Ангрена. Все права защищены.</span>
+      <span class="footer-made">Сделано с <span>♥</span> в Ангрене</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
